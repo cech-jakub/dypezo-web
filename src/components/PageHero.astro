@@ -1,11 +1,22 @@
 ---
 import { Image } from 'astro:assets';
+import sharp from 'sharp';
 const { eyebrow, title, lede, tag, index, image, imageAlt } = Astro.props;
+
+// Rozmazaný náhled (LQIP) vložený inline do stránky — zobrazí se okamžitě,
+// ostrá fotka se dokreslí přes něj (žádný request navíc).
+let lqip = null;
+if (image?.fsPath) {
+  try {
+    const buf = await sharp(image.fsPath).resize(32).webp({ quality: 40 }).toBuffer();
+    lqip = `data:image/webp;base64,${buf.toString('base64')}`;
+  } catch (e) { lqip = null; }
+}
 ---
 
 <section class:list={["page-hero grain", image && "page-hero--photo"]}>
   {image && (
-    <div class="ph-bg">
+    <div class="ph-bg" style={lqip ? `background-image:url(${lqip})` : undefined}>
       <Image src={image} alt={imageAlt ?? ""} widths={[640, 1024, 1440]} sizes="100vw" quality={52} loading="eager" fetchpriority="high" />
       <div class="ph-scrim"></div>
     </div>
@@ -55,7 +66,7 @@ const { eyebrow, title, lede, tag, index, image, imageAlt } = Astro.props;
   /* ---- varianta s fotkou na pozadí (jako hero na homepage) ---- */
   .page-hero--photo { padding-top: clamp(52px, 7vh, 96px); padding-bottom: clamp(40px, 5vw, 64px); }
   .page-hero--photo::before { display: none; }           /* mřížku přes foto neukazovat */
-  .ph-bg { position: absolute; inset: 0; z-index: 0; }
+  .ph-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; }
   .ph-bg :global(img) {
     width: 100%; height: 100%; object-fit: cover; display: block;
   }
