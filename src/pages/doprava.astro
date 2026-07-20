@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import dopravaImg from '../assets/doprava.webp';
+import heroDopravaImg from '../assets/hero-doprava.webp';
+---
+
+<Base title="Doprava" description="Vlastní doprava materiálu za výhodné ceny. U objednávek doprava zdarma.">
+  <PageHero
+    eyebrow="Služby"
+    title="Doprava"
+    index="07"
+    image={heroDopravaImg}
+    imageAlt="Kamion s materiálem na cestě"
+    lede="Materiál výhodně dopravíme až k vám. Zákazníkům nabízíme výhodné ceny za dopravu prostřednictvím vlastních dopravních služeb."
+  />
+
+  <section class="section">
+    <div class="container container--wide">
+      <div class="dop-grid">
+        <div class="dop-text reveal">
+          <div class="dop-badge">
+            <span class="mono">U objednávek</span>
+            <strong>Doprava zdarma</strong>
+          </div>
+          <p class="lede mt-0">
+            Díky vlastním dopravním prostředkům máme rozvoz plně pod kontrolou — od termínu
+            po bezpečné složení materiálu. U objednávek je doprava zdarma, u samostatných
+            rozvozů nabízíme výhodné ceny.
+          </p>
+          <ul class="ticks" style="margin-top: 24px;">
+            <li>Vlastní dopravní služby</li>
+            <li>Výhodné ceny za dopravu materiálu</li>
+            <li>Doprava zdarma u objednávek</li>
+            <li>Spolehlivé termíny dodání</li>
+          </ul>
+        </div>
+
+        <div class="dop-media reveal" data-delay="1">
+          <Image src={dopravaImg} alt="Doprava materiálu vlastními vozy DYPEZO Steel" widths={[500, 700, 900]} sizes="(max-width: 820px) 90vw, 640px" loading="eager" />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

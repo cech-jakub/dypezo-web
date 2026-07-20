@@ -1,0 +1,149 @@
+---
+import { nav, company } from '../data/site.js';
+import logo from '../assets/logo-dypezo.svg';
+const { heroHeader = false } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class:list={['site-header', { overlay: heroHeader }]} id="site-header">
+  <div class="container container--wide bar">
+    <a href="/" class="brand" aria-label={`${company.name} — domů`}>
+      <img src={logo.src} alt={company.name} width="140" height="38" />
+    </a>
+
+    <nav class="nav" aria-label="Hlavní navigace">
+      {nav.map((item) => (
+        <a href={item.href} class:list={['nav-link', { active: isActive(item.href) }]}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="bar-actions">
+      <a href="/poptavka/" class="btn btn-cta">Poptávka</a>
+      <a href={`tel:${company.phoneHref}`} class="bar-phone" aria-label={`Zavolat ${company.phone}`}>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4.5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+      </a>
+      <button id="nav-toggle" class="burger" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobilní navigace" hidden>
+    {nav.map((item) => (
+      <a href={item.href} class:list={['mobile-link', { active: isActive(item.href) }]}>{item.label}</a>
+    ))}
+    <a href="/poptavka/" class="btn btn--lg mobile-cta">Nezávazná poptávka</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    transition: background .3s ease, border-color .3s ease;
+  }
+  .site-header.overlay {
+    position: fixed; left: 0; right: 0;
+    background: transparent; border-bottom-color: transparent;
+  }
+  .site-header.overlay.scrolled {
+    background: rgba(10,10,11,0.85);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 24px; height: 78px; }
+  .brand { display: flex; align-items: center; flex: none; }
+  .brand img { height: 34px; width: auto; }
+
+  .nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+  .nav-link {
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink-soft);
+    padding: 9px 12px; white-space: nowrap; transition: color .15s ease; position: relative;
+  }
+  .nav-link:hover { color: var(--ink); text-decoration: none; }
+  .nav-link.active { color: var(--ink); }
+  .nav-link.active::after {
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--orange);
+  }
+
+  .bar-actions { display: flex; align-items: center; gap: 14px; flex: none; }
+  .btn-cta {
+    font-family: var(--font-mono); font-weight: 600; font-size: 12.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--on-accent); background: var(--orange);
+    padding: 12px 20px; transition: background .2s ease, transform .15s ease;
+  }
+  .btn-cta:hover { background: var(--orange-bright); color: var(--on-accent); transform: translateY(-1px); text-decoration: none; }
+
+  /* přebít výchozí modrý „tap highlight" prohlížeče firemní zlatou */
+  .bar-phone, .burger { -webkit-tap-highlight-color: rgba(244, 169, 28, 0.30); }
+  .bar-phone:active, .burger:active { border-color: var(--orange); color: var(--orange-bright); }
+
+  .bar-phone {
+    display: none; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex: none;
+    background: transparent; border: 1px solid var(--line-2); color: var(--ink);
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .bar-phone:hover { border-color: var(--orange); color: var(--orange-bright); text-decoration: none; }
+
+  .burger {
+    display: none; flex-direction: column; gap: 5px; justify-content: center;
+    width: 44px; height: 44px; background: transparent; border: 1px solid var(--line-2); cursor: pointer;
+  }
+  .burger span { display: block; width: 20px; height: 2px; background: var(--ink); margin: 0 auto; transition: transform .2s ease, opacity .2s ease; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 14px var(--gutter) 26px; border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .mobile-nav[hidden] { display: none !important; }
+  .mobile-link {
+    font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.03em; text-transform: uppercase;
+    color: var(--ink-soft); padding: 13px 8px; border-bottom: 1px solid var(--line);
+  }
+  .mobile-link:hover, .mobile-link.active { color: var(--ink); text-decoration: none; }
+  .mobile-link.active { color: var(--orange-bright); }
+  .mobile-cta { margin-top: 18px; justify-content: center; }
+
+  @media (max-width: 1080px) {
+    .nav { display: none; }
+    .burger { display: flex; }
+    .bar-phone { display: inline-flex; }
+    .btn-cta { display: none; }
+    /* telefon + menu zarovnat k pravému okraji lišty (nav je skrytá) */
+    .bar-actions { margin-left: auto; }
+  }
+  @media (min-width: 1081px) { .mobile-nav { display: none !important; } }
+  @media (max-width: 440px) { .brand img { height: 30px; } .bar { gap: 14px; } }
+</style>
+
+<script is:inline>
+  (function () {
+    var header = document.getElementById('site-header');
+    if (header && header.classList.contains('overlay')) {
+      var onScroll = function () {
+        if (window.scrollY > 40) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+    var burger = document.getElementById('nav-toggle');
+    var menu = document.getElementById('mobile-nav');
+    if (burger && menu) {
+      burger.addEventListener('click', function () {
+        var willOpen = menu.hasAttribute('hidden');
+        if (willOpen) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+        burger.setAttribute('aria-expanded', String(willOpen));
+        burger.setAttribute('aria-label', willOpen ? 'Zavřít menu' : 'Otevřít menu');
+      });
+    }
+  })();
+</script>

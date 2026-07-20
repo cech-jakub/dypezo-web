@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import heroImg from '../assets/hero-o-firme.webp';
+import { company } from '../data/site.js';
+
+const values = [
+  { title: 'Vlastní výroba', desc: 'Plazmové a autogenní pálení, svařování a vrtání zvládneme ve vlastní režii.' },
+  { title: 'Ocel i nerez', desc: 'Výpalky z ocelových i nerezových plechů, s materiálem z tuzemských i evropských hutí.' },
+  { title: 'Jeden dodavatel', desc: 'Navazující operace zajistíme v kooperaci, vy komunikujete jen s námi.' },
+  { title: 'Krátké termíny', desc: 'Rychlá výroba, vysoká flexibilita a spolehlivé dodací termíny.' },
+];
+---
+
+<Base title="O firmě" description="DYPEZO Steel s.r.o. — výroba tvarových výpalků a prodej hutního materiálu s důrazem na spolehlivost a preciznost.">
+  <PageHero
+    eyebrow="Kdo jsme"
+    title="O firmě DYPEZO"
+    index="06"
+    image={heroImg}
+    imageAlt="Výrobní hala DYPEZO Steel"
+    lede="Specializujeme se na výrobu tvarových výpalků z ocelových a nerezových plechů. Plazmové a autogenní pálení, svařování a vrtání zvládneme ve vlastní režii."
+  />
+
+  <section class="section">
+    <div class="container container--wide">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="lede mt-0">
+            Stavíme na jednoduchém principu — <strong>spolehlivost a preciznost v každém detailu</strong>.
+            Klíčové operace zvládneme ve vlastní režii: plazmové a autogenní pálení oceli i nerezu,
+            svařování ocelových konstrukcí a dílů a vrtání.
+          </p>
+          <p>
+            Navazující technologie — laser, vodní paprsek, ohýbání, obrábění i lakování — zajišťujeme
+            přes dlouhodobě prověřené kooperující partnery. Vy tak máte <strong>jednoho dodavatele
+            pro celou zakázku</strong>, kratší termíny a férové ceny.
+          </p>
+        </div>
+        <aside class="about-facts card reveal" data-delay="1">
+          <div class="mini-h mono">Firemní údaje</div>
+          <dl class="fact-list">
+            <div><dt>Název</dt><dd>{company.name}</dd></div>
+            <div><dt>IČO</dt><dd class="mono">{company.ico}</dd></div>
+            <div><dt>DIČ</dt><dd class="mono">{company.dic}</dd></div>
+            <div><dt>Provozovna</dt><dd>{company.provozovna}</dd></div>
+            <div><dt>Sídlo</dt><dd>{company.sidlo}</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <p class="eyebrow">Na čem nám záleží</p>
+        <h2>Naše hodnoty</h2>
+      </div>
+      <div class="grid grid-4">
+        {values.map((v, i) => (
+          <div class="card reveal" data-delay={String(i % 4)}>
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{v.title}</h3>
+            <p>{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: 1.5fr 0.9fr; gap: 48px; align-items: start; }
+  .about-text { max-width: 62ch; }
+  .about-facts { background: var(--bg-2); }
+  .mini-h { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--orange-bright); margin-bottom: 16px; }
+  .fact-list { margin: 0; display: grid; gap: 0; }
+  .fact-list > div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .fact-list > div:first-child { border-top: none; padding-top: 0; }
+  .fact-list dt { color: var(--ink-faint); font-size: 13px; margin: 0; font-family: var(--font-mono); }
+  .fact-list dd { margin: 0; font-weight: 600; color: var(--ink); font-size: 15px; }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
+</style>

@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import heroImg from '../assets/gallery/gal-cnc-stroj.webp';
+import { company, team } from '../data/site.js';
+
+const mapsQuery = encodeURIComponent('DYPEZO Steel, Střítež nad Ludinou 281, 753 63');
+---
+
+<Base title="Kontakt" description="Kontakty na DYPEZO Steel — telefon, e-mail, provozovna Střítež nad Ludinou a přímé kontakty na celý tým.">
+  <PageHero
+    eyebrow="Ozvěte se nám"
+    title="Kontakt"
+    index="08"
+    image={heroImg}
+    imageAlt="Výrobní hala DYPEZO Steel"
+    lede="Zavolejte, napište nebo přijeďte. Rádi poradíme s technologií i materiálem — a na výrobu se můžete přijet podívat."
+  />
+
+  <!-- ZÁKLADNÍ KONTAKT -->
+  <section class="section contact-section">
+    <div class="container">
+      <div class="contact-cards">
+        <div class="card contact-quick reveal">
+          <div class="foot-h-line mono">Rychlý kontakt</div>
+          <a href={`tel:${company.phoneHref}`} class="big-contact">{company.phone}</a>
+          <a href={`mailto:${company.email}`} class="mail-contact">{company.email}</a>
+        </div>
+
+        <div class="card reveal" data-delay="1">
+          <div class="foot-h-line mono">Provozovna</div>
+          <p class="addr">{company.provozovna}</p>
+          <div class="map-ph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.4-7-11a7 7 0 1 1 14 0c0 4.6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Střítež nad Ludinou</span>
+          </div>
+          <div class="btn-row" style="margin-top: 14px;">
+            <a class="btn btn--ghost" href={`https://mapy.cz/?q=${mapsQuery}`} target="_blank" rel="noopener">Mapy.cz</a>
+            <a class="btn btn--ghost" href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} target="_blank" rel="noopener">Google Maps</a>
+          </div>
+        </div>
+
+        <div class="card reveal" data-delay="2">
+          <div class="foot-h-line mono">Fakturační údaje</div>
+          <p class="addr">{company.name}<br />{company.sidlo}</p>
+          <p class="addr mono" style="margin-top: 8px;">IČO {company.ico} · DIČ {company.dic}</p>
+          <p class="addr muted" style="margin-top: 8px;">{company.rejstrik}</p>
+        </div>
+      </div>
+
+      <div class="contact-cta reveal">
+        <p>Máte výkres nebo poptávku? Pošlete ji rovnou i s podkladem.</p>
+        <a href="/poptavka/" class="btn btn--lg">Nezávazná poptávka <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÝM -->
+  <section class="section--tight team-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Kontakty na tým</p>
+        <h2>Spojte se přímo s tím pravým</h2>
+        <p>Voláte z mobilu? Číslo stačí jen ťuknout — odkazy jsou plně funkční.</p>
+      </div>
+      <div class="grid grid-3">
+        {team.map((p, i) => (
+          <div class="card person reveal" data-delay={String(i % 3)}>
+            <h3>{p.name}</h3>
+            <p class="role">{p.role}</p>
+            <p class="pcontact">
+              <a href={`tel:${p.tel}`}>{p.phone}</a><br />
+              <a href={`mailto:${p.email}`}>{p.email}</a>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* těsnější přechod mezi kontaktní sekcí a týmem */
+  .contact-section { padding-bottom: clamp(28px, 4vw, 44px); }
+  .team-section { padding-top: clamp(28px, 4vw, 44px); }
+
+  .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .contact-quick { background: var(--surface-2); }
+  .foot-h-line { font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-faint); margin-bottom: 12px; }
+  .big-contact { display: block; font-family: var(--font-head); font-weight: 800; font-size: 25px; color: var(--ink); letter-spacing: -0.01em; }
+  .big-contact:hover { color: var(--steel); text-decoration: none; }
+  .mail-contact { display: block; margin-top: 6px; font-size: 15px; }
+  .addr { font-size: 15px; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+
+  .map-ph {
+    margin-top: 14px; height: 120px; border-radius: var(--radius);
+    border: 1px solid var(--line); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px; color: var(--ink-faint);
+    background: linear-gradient(135deg, var(--surface-2), var(--surface));
+    position: relative; overflow: hidden;
+  }
+  .map-ph::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px), linear-gradient(var(--line) 1px, transparent 1px);
+    background-size: 20px 20px; opacity: 0.5;
+  }
+  .map-ph svg, .map-ph span { position: relative; z-index: 1; }
+  .map-ph span { font-family: var(--font-mono); font-size: 12px; }
+
+  .contact-cta {
+    margin-top: 26px; padding: 22px 26px; border: 1px solid var(--line);
+    background: var(--bg-card); display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+  }
+  .contact-cta p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+  .person h3 { font-size: 18px; margin-bottom: 2px; }
+  .person .role { color: var(--molten); font-size: 13.5px; font-weight: 600; margin: 0 0 12px; font-family: var(--font-mono); }
+  .person .pcontact { margin: 0; font-size: 14.5px; line-height: 1.7; }
+
+  @media (max-width: 860px) {
+    .contact-cards { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import heroImg from '../assets/hero-prodej-plechu.webp';
+import { steelGrades, sheetDims } from '../data/site.js';
+---
+
+<Base title="Prodej plechu" description="Plechy válcované za tepla z tuzemských i evropských hutí, včetně ultrazvukových zkoušek. Konstrukční ocel i ocel pro tlakové nádoby, tloušťky 1–300 mm.">
+  <PageHero
+    eyebrow="Služby"
+    title="Prodej plechu"
+    index="02"
+    image={heroImg}
+    imageAlt="Naskladněné ocelové plechy a hutní materiál"
+    lede="Nabízíme prodej plechů válcovaných za tepla včetně ultrazvukových zkoušek dle platných norem. Plechy z tuzemských i evropských hutí, které splní vaše individuální potřeby a požadavky."
+  />
+
+  <section class="section">
+    <div class="container container--wide">
+      <div class="split-info">
+        <div class="reveal">
+          <p class="eyebrow">Sortiment</p>
+          <h2>Svitkové a kvarto plechy</h2>
+          <p class="lede mt-0">
+            Široká nabídka jakostí konstrukční oceli i oceli pro tlakové nádoby.
+            Materiál dodáváme s atesty a v případě potřeby s ultrazvukovou zkouškou.
+          </p>
+          <ul class="ticks" style="margin-top: 24px;">
+            <li>Plechy válcované za tepla</li>
+            <li>Ultrazvukové zkoušky dle platných norem</li>
+            <li>Tuzemské i evropské hutě</li>
+            <li>Atesty k dodávanému materiálu</li>
+          </ul>
+        </div>
+
+        <aside class="dims card reveal" data-delay="1">
+          <div class="mini-h mono">Rozměry</div>
+          <dl class="dim-list">
+            {sheetDims.map((d) => (
+              <div><dt>{d.k}</dt><dd class="mono">{d.v}</dd></div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <p class="eyebrow">Jakosti materiálu</p>
+        <h2>Nabízené jakosti</h2>
+        <p>Nenašli jste konkrétní jakost? Napište nám do poptávky — obstaráme i materiál na míru zakázce.</p>
+      </div>
+      <div class="grid grid-2">
+        {steelGrades.map((g, i) => (
+          <div class="card reveal" data-delay={String(i % 2)}>
+            <h3>{g.group}</h3>
+            <div class="chips" style="margin-top: 16px;">
+              {g.items.map((it) => <span class="chip">{it}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .split-info { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 44px; align-items: start; }
+  .dims { background: var(--bg-2); }
+  .mini-h { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--orange-bright); margin-bottom: 16px; }
+  .dim-list { margin: 0; display: grid; gap: 0; }
+  .dim-list > div { display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
+  .dim-list > div:first-child { border-top: none; padding-top: 0; }
+  .dim-list dt { color: var(--ink-soft); margin: 0; }
+  .dim-list dd { margin: 0; font-weight: 700; color: var(--ink); }
+  @media (max-width: 820px) { .split-info { grid-template-columns: 1fr; gap: 32px; } }
+</style>

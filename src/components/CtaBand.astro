@@ -1,0 +1,34 @@
+---
+import { company } from '../data/site.js';
+const {
+  title = 'Máte výkres nebo poptávku?',
+  text = 'Pošlete nám podklady i s výkresem — ozveme se s cenovou nabídkou. Nezávazně a rychle.',
+  cta = 'Odeslat poptávku',
+} = Astro.props;
+---
+
+<section class="cta-band grain">
+  <div class="container container--wide">
+    <div class="cta-inner reveal">
+      <div>
+        <p class="eyebrow">Pojďme na to</p>
+        <h2>{title}</h2>
+        <p class="cta-text mt-0">{text}</p>
+      </div>
+      <div class="cta-actions">
+        <a href="/poptavka/" class="btn btn--lg">{cta} <span class="arrow">→</span></a>
+        <a href={`tel:${company.phoneHref}`} class="cta-phone mono">{company.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band { position: relative; padding: clamp(56px, 8vw, 100px) 0; border-top: 1px solid var(--line); background: var(--bg-2); }
+  .cta-inner { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 30px; }
+  .cta-inner > div:first-child { max-width: 54ch; }
+  .cta-text { color: var(--ink-soft); }
+  .cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .cta-phone { font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+  .cta-phone:hover { color: var(--orange-bright); text-decoration: none; }
+</style>

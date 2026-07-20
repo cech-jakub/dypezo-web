@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+const { eyebrow, title, lede, tag, index, image, imageAlt } = Astro.props;
+---
+
+<section class:list={["page-hero grain", image && "page-hero--photo"]}>
+  {image && (
+    <div class="ph-bg">
+      <Image src={image} alt={imageAlt ?? ""} widths={[768, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <div class="ph-scrim"></div>
+    </div>
+  )}
+  <div class="container container--wide ph-inner">
+    <p class="eyebrow reveal">
+      {index && <span class="ph-num">{index}</span>}
+      {eyebrow}
+      {tag && <span class="tag tag--new">{tag}</span>}
+    </p>
+    <h1 class="display ph-title reveal" data-delay="1">{title}</h1>
+    {lede && <p class="lede reveal" data-delay="2">{lede}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: clamp(82px, 10vh, 114px) 0 clamp(32px, 4.5vw, 52px);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(120% 130% at 100% 0%, rgba(244,169,28,0.10) 0%, transparent 45%),
+      var(--bg);
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 52px 52px;
+    opacity: 0.5;
+    mask-image: linear-gradient(120deg, rgba(0,0,0,0.8), transparent 50%);
+    -webkit-mask-image: linear-gradient(120deg, rgba(0,0,0,0.8), transparent 50%);
+  }
+  .ph-inner { position: relative; z-index: 1; }
+  .ph-num {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-faint);
+    margin-right: 2px;
+  }
+  .ph-num::after { content: "·"; margin-left: 10px; color: var(--line-2); }
+  .ph-title { font-size: clamp(40px, 7.5vw, 98px); margin: 6px 0 20px; max-width: 18ch; }
+  .page-hero .eyebrow .tag { margin-left: 6px; }
+  .page-hero .lede { max-width: 62ch; }
+
+  /* ---- varianta s fotkou na pozadí (jako hero na homepage) ---- */
+  .page-hero--photo { padding-top: clamp(52px, 7vh, 96px); padding-bottom: clamp(40px, 5vw, 64px); }
+  .page-hero--photo::before { display: none; }           /* mřížku přes foto neukazovat */
+  .ph-bg { position: absolute; inset: 0; z-index: 0; }
+  .ph-bg :global(img) {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .ph-scrim {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(10,10,11,0.9) 0%, rgba(10,10,11,0.55) 40%, rgba(10,10,11,0.18) 100%),
+      linear-gradient(180deg, rgba(10,10,11,0.3) 0%, rgba(10,10,11,0.12) 42%, rgba(10,10,11,0.72) 100%);
+  }
+</style>

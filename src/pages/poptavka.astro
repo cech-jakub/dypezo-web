@@ -1,0 +1,189 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import heroImg from '../assets/hero-poptavka-vykres.webp';
+import { company } from '../data/site.js';
+
+const mapsQuery = encodeURIComponent('DYPEZO Steel, Střítež nad Ludinou 281, 753 63');
+---
+
+<Base title="Poptávka" description="Nezávazná poptávka výroby — pošlete nám i výkres. Ozveme se s cenovou nabídkou, obvykle do druhého pracovního dne.">
+  <PageHero
+    eyebrow="Ozvěte se nám"
+    title="Nezávazná poptávka"
+    index="09"
+    image={heroImg}
+    imageAlt="Technický výkres dílu k pálení"
+    lede="Popište, co potřebujete, a rovnou přiložte výkres nebo podklad. Ozveme se s cenovou nabídkou — obvykle do druhého pracovního dne."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="poptavka-grid">
+        <!-- FORMULÁŘ -->
+        <div class="form-wrap card reveal">
+          <h2>Poptávkový formulář</h2>
+          <p class="muted" style="margin-bottom: 22px;">Pole označená * jsou povinná.</p>
+
+          <form
+            name="poptavka"
+            method="POST"
+            action="/dekujeme/"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            enctype="multipart/form-data"
+          >
+            <input type="hidden" name="form-name" value="poptavka" />
+            <p class="hidden-field">
+              <label>Nevyplňujte: <input name="bot-field" /></label>
+            </p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="jmeno">Jméno a firma *</label>
+                <input id="jmeno" name="jmeno" type="text" required autocomplete="name" />
+              </div>
+            </div>
+
+            <div class="field-row two">
+              <div class="field">
+                <label for="email">E-mail *</label>
+                <input id="email" name="email" type="email" required autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="telefon">Telefon</label>
+                <input id="telefon" name="telefon" type="tel" autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="typ">Typ poptávky</label>
+              <select id="typ" name="typ">
+                <option>Tvarové výpalky</option>
+                <option>Prodej plechu</option>
+                <option>Ohraňování / ohýbání</option>
+                <option>Svařování</option>
+                <option>Povrchové úpravy</option>
+                <option>Jiné / kombinace</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="zprava">Popis poptávky *</label>
+              <textarea id="zprava" name="zprava" rows="5" required placeholder="Materiál, jakost, rozměry, množství, termín…"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="priloha">Příloha — výkres / podklad</label>
+              <input id="priloha" name="priloha" type="file" accept=".pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.png,.jpg,.jpeg,.zip" />
+              <span class="hint">Přijímáme PDF, DWG, DXF, STEP, obrázky i ZIP (max. ~10 MB).</span>
+            </div>
+
+            <div class="field checkbox">
+              <label>
+                <input type="checkbox" name="souhlas" required />
+                <span>Souhlasím se zpracováním údajů za účelem vyřízení poptávky. *</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--lg">Odeslat poptávku <span class="arrow">→</span></button>
+          </form>
+        </div>
+
+        <!-- RYCHLÝ KONTAKT -->
+        <aside class="contact-side reveal" data-delay="1">
+          <div class="card contact-quick">
+            <div class="foot-h-line mono">Rychlý kontakt</div>
+            <a href={`tel:${company.phoneHref}`} class="big-contact">{company.phone}</a>
+            <a href={`mailto:${company.email}`} class="mail-contact">{company.email}</a>
+          </div>
+
+          <div class="card">
+            <div class="foot-h-line mono">Provozovna</div>
+            <p class="addr">{company.provozovna}</p>
+            <div class="map-ph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.4-7-11a7 7 0 1 1 14 0c0 4.6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>Střítež nad Ludinou</span>
+            </div>
+            <div class="btn-row" style="margin-top: 14px;">
+              <a class="btn btn--ghost" href={`https://mapy.cz/?q=${mapsQuery}`} target="_blank" rel="noopener">Mapy.cz</a>
+              <a class="btn btn--ghost" href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} target="_blank" rel="noopener">Google Maps</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="foot-h-line mono">Fakturační údaje</div>
+            <p class="addr">{company.name}<br />{company.sidlo}</p>
+            <p class="addr mono" style="margin-top: 8px;">IČO {company.ico} · DIČ {company.dic}</p>
+          </div>
+        </aside>
+      </div>
+
+      <p class="team-hint reveal">
+        Chcete se spojit s konkrétním člověkem? Najdete je na stránce
+        <a href="/kontakt/">Kontakt</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .poptavka-grid { display: grid; grid-template-columns: 1.5fr 0.9fr; gap: 28px; align-items: start; }
+  .form-wrap h2 { margin-bottom: 6px; }
+
+  form { display: grid; gap: 18px; }
+  .field { display: grid; gap: 7px; }
+  .field-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { font-size: 14px; font-weight: 600; color: var(--ink); }
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+    width: 100%; font: inherit; font-size: 15px;
+    padding: 12px 14px; border-radius: var(--radius);
+    border: 1px solid var(--line-strong); background: var(--ground); color: var(--ink);
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--steel);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--steel) 22%, transparent);
+  }
+  textarea { resize: vertical; }
+  input[type="file"] {
+    width: 100%; font: inherit; font-size: 14px; padding: 10px;
+    border: 1px dashed var(--line-strong); border-radius: var(--radius);
+    background: var(--ground); color: var(--ink-soft);
+  }
+  .hint { font-size: 12.5px; color: var(--ink-faint); }
+  .checkbox label { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--ink-soft); font-size: 14px; }
+  .checkbox input { margin-top: 3px; accent-color: var(--molten); }
+  .hidden-field { position: absolute; left: -5000px; }
+
+  .contact-side { display: grid; gap: 18px; }
+  .contact-quick { background: var(--surface-2); }
+  .foot-h-line { font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-faint); margin-bottom: 12px; }
+  .big-contact { display: block; font-family: var(--font-head); font-weight: 800; font-size: 25px; color: var(--ink); letter-spacing: -0.01em; }
+  .big-contact:hover { color: var(--steel); text-decoration: none; }
+  .mail-contact { display: block; margin-top: 6px; font-size: 15px; }
+  .addr { font-size: 15px; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+
+  .map-ph {
+    margin-top: 14px; height: 120px; border-radius: var(--radius);
+    border: 1px solid var(--line); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px; color: var(--ink-faint);
+    background:
+      linear-gradient(135deg, var(--surface-2), var(--surface));
+    position: relative; overflow: hidden;
+  }
+  .map-ph::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px), linear-gradient(var(--line) 1px, transparent 1px);
+    background-size: 20px 20px; opacity: 0.5;
+  }
+  .map-ph svg, .map-ph span { position: relative; z-index: 1; }
+  .map-ph span { font-family: var(--font-mono); font-size: 12px; }
+
+  .team-hint { margin: 26px 0 0; color: var(--ink-soft); font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .poptavka-grid { grid-template-columns: 1fr; }
+    .field-row.two { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site.js';
+---
+
+<Base title="Děkujeme za poptávku" description="Vaše poptávka byla odeslána.">
+  <section class="section thanks">
+    <div class="container center">
+      <div class="tick" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <p class="eyebrow" style="justify-content:center;">Odesláno</p>
+      <h1>Děkujeme za poptávku</h1>
+      <p class="lede" style="margin: 0 auto 28px;">
+        Vaši zprávu jsme přijali a ozveme se s cenovou nabídkou, obvykle do druhého
+        pracovního dne. Potřebujete něco rychle? Zavolejte nám.
+      </p>
+      <div class="btn-row" style="justify-content:center;">
+        <a href={`tel:${company.phoneHref}`} class="btn btn--lg">{company.phone}</a>
+        <a href="/" class="btn btn--ghost btn--lg">Zpět na úvod</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks { padding: 90px 0; }
+  .thanks .center { max-width: 60ch; margin: 0 auto; }
+  .tick {
+    width: 68px; height: 68px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 22px; color: #fff; background: var(--good);
+  }
+</style>

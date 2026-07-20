@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import heroImg from '../assets/hero-strojovy-park.webp';
+import { technologies } from '../data/site.js';
+
+// ── FOTKY STROJŮ ──────────────────────────────────────────────
+// Fotoslot je jen u vlastních strojů. Až dodáte fotky, vložte je do
+// src/assets/stroje/ a doplňte je sem. Prázdné = připravený placeholder.
+// ──────────────────────────────────────────────────────────────
+
+const owned = technologies.filter((t) => t.owned);
+const coop = technologies.filter((t) => !t.owned);
+---
+
+<Base title="Strojový park" description="Vlastní výrobní kapacity DYPEZO Steel — autogenní pálení 3×12 m, plazmové řezání 2×6 m, svařování a vrtání. Další technologie zajišťujeme v kooperaci.">
+  <PageHero
+    eyebrow="Výrobní možnosti"
+    title="Strojový park"
+    index="04"
+    image={heroImg}
+    imageAlt="CNC pálicí stroj v provozu"
+    lede="Klíčové operace zvládneme ve vlastní režii, což znamená kratší termíny a kontrolu kvality. Ostatní technologie zajišťujeme přes dlouhodobě prověřené partnery."
+  />
+
+  <!-- VLASTNÍ KAPACITY -->
+  <section class="section">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <p class="eyebrow">Vybavení</p>
+        <h2>Naše výrobní kapacity</h2>
+        <p>Pálení, svařování a vrtání provádíme přímo u nás — bez závislosti na externích dodavatelích.</p>
+      </div>
+
+      <div class="machine-list">
+        {owned.map((c, i) => (
+          <article class="machine reveal" data-delay={String(i % 2)}>
+            <div class="machine-photo" data-label={c.name}>
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+              <span class="ph-label mono">Foto stroje</span>
+            </div>
+            <div class="machine-body">
+              <div class="machine-main">
+                <span class="tag">{c.kind}</span>
+                <h3>{c.machine || c.name}</h3>
+                {c.machine && <p class="mach-sub mono">{c.name}</p>}
+                <p>{c.desc}</p>
+              </div>
+              <dl class="machine-specs">
+                <div><dt>Kapacita</dt><dd class="mono">{c.size}</dd></div>
+                {c.control && <div><dt>Řízení</dt><dd class="mono">{c.control}</dd></div>}
+              </dl>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- V KOOPERACI -->
+  <section class="section--tight">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <p class="eyebrow">Kooperace</p>
+        <h2>Zajišťujeme v kooperaci</h2>
+        <p>Další technologie řešíme přes dlouhodobě prověřené kooperující partnery — vy komunikujete jen s námi.</p>
+      </div>
+
+      <div class="coop-list">
+        {coop.map((c) => (
+          <div class="coop-row reveal">
+            <span class="coop-name">{c.name}</span>
+            <span class="coop-kind mono">{c.kind}</span>
+            <span class="coop-size mono">{c.size}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .machine-list { display: grid; gap: 2px; }
+  .machine {
+    display: grid; grid-template-columns: 300px 1fr; gap: 34px; align-items: stretch;
+    background: var(--bg-card); border: 1px solid var(--line); padding: clamp(22px, 2.6vw, 32px);
+  }
+  .machine-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 34px; align-items: start; min-width: 0; }
+  .machine-main { min-width: 0; }
+  .machine .tag { margin-bottom: 14px; }
+  .machine h3 { color: var(--orange-bright); margin-bottom: 4px; font-size: clamp(19px, 2.2vw, 25px); }
+  .mach-sub { color: var(--ink-faint); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 12px; }
+  .machine p { color: var(--ink-soft); font-size: 15.5px; margin: 0; }
+
+  .machine-photo {
+    position: relative; aspect-ratio: 4 / 3; min-height: 170px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    color: var(--ink-faint);
+    background: linear-gradient(135deg, var(--bg-3) 0%, var(--bg) 100%);
+    border: 1px solid var(--line); overflow: hidden;
+  }
+  .machine-photo::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px), linear-gradient(var(--line) 1px, transparent 1px);
+    background-size: 26px 26px; opacity: 0.5;
+    mask-image: radial-gradient(circle at center, transparent 35%, black);
+    -webkit-mask-image: radial-gradient(circle at center, transparent 35%, black);
+  }
+  .machine-photo svg, .machine-photo .ph-label { position: relative; z-index: 1; }
+  .ph-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .machine-specs { margin: 0; display: grid; gap: 0; align-content: start; }
+  .machine-specs > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .machine-specs > div:first-child { border-top: none; padding-top: 0; }
+  .machine-specs dt { color: var(--ink-faint); font-size: 13px; margin: 0; }
+  .machine-specs dd { margin: 0; font-weight: 650; color: var(--ink); font-size: 14px; text-align: right; }
+
+  /* kooperace — kompaktní seznam (bez fotoslotů, nejsou to naše stroje) */
+  .coop-list { border-top: 1px solid var(--line); }
+  .coop-row {
+    display: grid; grid-template-columns: 1.6fr 0.8fr 1fr; gap: 20px; align-items: baseline;
+    padding: 18px 4px; border-bottom: 1px solid var(--line);
+  }
+  .coop-name { font-family: var(--font-head); font-weight: 650; font-size: clamp(16px, 1.9vw, 20px); }
+  .coop-kind { color: var(--ink-faint); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .coop-size { color: var(--ink-soft); font-size: 14px; text-align: right; }
+
+  @media (max-width: 1000px) {
+    .machine { grid-template-columns: 240px 1fr; gap: 26px; }
+    .machine-body { grid-template-columns: 1fr; gap: 22px; }
+  }
+  @media (max-width: 680px) {
+    .machine { grid-template-columns: 1fr; gap: 20px; }
+    .coop-row { grid-template-columns: 1fr auto; gap: 4px 14px; }
+    .coop-kind { grid-row: 2; }
+    .coop-size { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  }
+</style>

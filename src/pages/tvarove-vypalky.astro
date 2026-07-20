@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import heroImg from '../assets/hero-tvarove-vypalky.webp';
+import { technologies } from '../data/site.js';
+
+const ownCut = technologies.filter((t) => t.kind === 'Pálení' && t.owned);
+const coopCut = technologies.filter((t) => t.kind === 'Pálení' && !t.owned);
+---
+
+<Base title="Tvarové výpalky" description="Výroba tvarových výpalků z ocelových a nerezových plechů — plazmové a autogenní pálení ve vlastní režii. Laserové řezání a vodní paprsek v kooperaci.">
+  <PageHero
+    eyebrow="Výroba"
+    title="Tvarové výpalky"
+    index="01"
+    image={heroImg}
+    imageAlt="Pálení tvarových dílů z oceli"
+    lede="Specializujeme se na výrobu výpalků z ocelových a nerezových plechů. Plazmové a autogenní pálení zvládneme ve vlastní režii — rychle, flexibilně a v krátkých termínech."
+  />
+
+  <!-- VLASTNÍ PÁLENÍ -->
+  <section class="section">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <p class="eyebrow">Výroba</p>
+        <h2>Plazmové a autogenní pálení</h2>
+        <p>Dvě pálicí technologie přímo u nás — od jemných dílů po masivní velkoformátové výpalky.</p>
+      </div>
+      <div class="grid grid-2">
+        {ownCut.map((c, i) => (
+          <div class="card reveal" data-delay={String(i % 2)}>
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{c.name}</h3>
+            <p style="margin-bottom: 16px;">{c.desc}</p>
+            {c.machine && <p class="mach-line"><span class="mono muted">Stroj</span> {c.machine}</p>}
+            <div class="chips" style="margin-top: 14px;">
+              <span class="chip">Stůl {c.size}</span>
+              {c.control && <span class="chip">{c.control}</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIÁLY -->
+  <section class="section--tight">
+    <div class="container container--wide">
+      <div class="callout reveal">
+        <div>
+          <p class="eyebrow">Materiály</p>
+          <h2>Ocel i nerez</h2>
+          <p class="mt-0">
+            Vyrábíme výpalky z <strong>ocelových i nerezových plechů</strong>. Díky vlastním pálicím
+            kapacitám a svařování nabízíme rychlou výrobu, vysokou flexibilitu a krátké dodací termíny.
+          </p>
+        </div>
+        <a href="/poptavka/" class="btn btn--lg">Poptat výpalky <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- V KOOPERACI -->
+  <section class="section">
+    <div class="container container--wide">
+      <div class="section-head reveal">
+        <p class="eyebrow">Další metody</p>
+        <h2>Zajistíme i další dělení</h2>
+        <p>Potřebujete jinou technologii? V kooperaci zajistíme i laserové řezání a vodní paprsek — vy řešíte jen jednoho dodavatele.</p>
+      </div>
+      <div class="grid grid-2">
+        {coopCut.map((c) => (
+          <div class="card reveal">
+            <h3>{c.name}</h3>
+            <p style="margin-bottom: 16px;">{c.desc}</p>
+            <div class="chips">
+              <span class="chip">Stůl {c.size}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .callout {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 28px;
+    background: var(--bg-2); border: 1px solid var(--line); padding: clamp(32px, 5vw, 52px);
+  }
+  .callout > div { max-width: 60ch; }
+  .callout h2 { margin-bottom: 12px; }
+  .callout p { color: var(--ink-soft); }
+  .mach-line { font-size: 14.5px; color: var(--ink); margin: 0; }
+  .mach-line .mono { margin-right: 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+</style>

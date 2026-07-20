@@ -1,0 +1,93 @@
+---
+import '@fontsource/anton';
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company } from '../data/site.js';
+
+const {
+  title,
+  description = 'Výroba tvarových výpalků, prodej plechu a zpracování oceli. Přesné dělení plazmou, laserem, vodním paprskem i pálením — tloušťky až 300 mm.',
+  heroHeader = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} — ${company.name}` : `${company.name} — Výroba tvarových výpalků`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#0A0A0B" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="cs_CZ" />
+  </head>
+  <body>
+    <a href="#obsah" class="skip">Přeskočit na obsah</a>
+    <Header heroHeader={heroHeader} />
+    <main id="obsah">
+      <slot />
+    </main>
+    <Footer />
+
+    <style>
+      .skip {
+        position: absolute; left: 14px; top: -60px; z-index: 100;
+        background: var(--orange); color: #fff; padding: 11px 18px;
+        font-family: var(--font-mono); font-size: 13px; transition: top .15s ease;
+      }
+      .skip:focus { top: 14px; }
+    </style>
+
+    <script is:inline>
+      (function () {
+        var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var items = document.querySelectorAll('.reveal');
+        if (mq.matches || !('IntersectionObserver' in window)) {
+          items.forEach(function (el) { el.classList.add('in'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        items.forEach(function (el) { io.observe(el); });
+
+        // Počítadlo statistik
+        var counters = document.querySelectorAll('[data-count]');
+        var cio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var el = e.target;
+            var target = parseFloat(el.getAttribute('data-count'));
+            var suffix = el.getAttribute('data-suffix') || '';
+            var dur = 1100, start = null;
+            function step(ts) {
+              if (!start) start = ts;
+              var p = Math.min((ts - start) / dur, 1);
+              var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+              el.textContent = val + suffix;
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+            cio.unobserve(el);
+          });
+        }, { threshold: 0.6 });
+        counters.forEach(function (el) { cio.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

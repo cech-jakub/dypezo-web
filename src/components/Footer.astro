@@ -1,0 +1,54 @@
+---
+import { company, nav } from '../data/site.js';
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <!-- velké CTA -->
+  <div class="foot-cta">
+    <div class="container container--wide">
+      <div class="foot-cta-inner reveal">
+        <div>
+          <p class="eyebrow">Pojďme na to</p>
+          <h2 class="display">Máte výkres?<br /><span class="orange">Pošlete poptávku.</span></h2>
+        </div>
+        <div class="foot-cta-actions">
+          <a href="/poptavka/" class="btn btn--lg">Nezávazná poptávka <span class="arrow">→</span></a>
+          <a href={`tel:${company.phoneHref}`} class="foot-phone mono">{company.phone}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container container--wide">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-h">Zavolejte nám</div>
+        <a href={`tel:${company.phoneHref}`} class="foot-big">{company.phone}</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Napište nám</div>
+        <a href={`mailto:${company.email}`} class="foot-big sm">{company.email}</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Provozovna</div>
+        <p class="foot-p">{company.provozovna}</p>
+        <div class="foot-h" style="margin-top:18px;">Fakturační adresa</div>
+        <p class="foot-p">{company.sidlo}<br /><span class="mono muted">IČO {company.ico} · DIČ {company.dic}</span></p>
+      </div>
+      <nav class="foot-col" aria-label="Mapa webu">
+        <div class="foot-h">Web</div>
+        <ul class="foot-links">
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="foot-word" aria-hidden="true">DYPEZO&nbsp;STEEL</div>
+
+    <div class="foot-bottom">
+      <span>© {year} {company.name}. {company.rejstrik}.</span>
+      <span class="muted mono">Rychlý · bezpečný · bez kompromisů</span>
+    </div>
+  </div>
+</footer>
