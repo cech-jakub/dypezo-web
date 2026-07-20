@@ -6,7 +6,7 @@ const { eyebrow, title, lede, tag, index, image, imageAlt } = Astro.props;
 <section class:list={["page-hero grain", image && "page-hero--photo"]}>
   {image && (
     <div class="ph-bg">
-      <Image src={image} alt={imageAlt ?? ""} widths={[768, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <Image src={image} alt={imageAlt ?? ""} widths={[640, 1024, 1440]} sizes="100vw" quality={52} loading="eager" fetchpriority="high" />
       <div class="ph-scrim"></div>
     </div>
   )}
