@@ -135,5 +135,4 @@ export const team = [
   { name: 'Tomáš Samiec', role: 'Vedoucí výroby', phone: '+420 608 551 995', tel: '+420608551995', email: 'dypezosteel@email.cz' },
   { name: 'Tomáš Ruber', role: 'Technolog', phone: '+420 734 494 341', tel: '+420734494341', email: 'vyroba@dypezosteel.cz' },
   { name: 'Martina Vavříková', role: 'Obchodní asistentka', phone: '+420 733 458 776', tel: '+420733458776', email: 'faktury@dypezosteel.cz' },
-  { name: 'Michaela Chudá', role: 'Účetní', phone: '+420 604 219 144', tel: '+420604219144', email: 'faktury@dypezosteel.cz' },
 ];
