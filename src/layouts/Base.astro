@@ -59,6 +59,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         var items = document.querySelectorAll('.reveal');
         if (mq.matches || !('IntersectionObserver' in window)) {
           items.forEach(function (el) { el.classList.add('in'); });
+          // reduce-motion / bez IO: počítadla nastavit rovnou na cíl (bez animace),
+          // ať nezůstanou na 0
+          document.querySelectorAll('[data-count]').forEach(function (el) {
+            el.textContent = parseFloat(el.getAttribute('data-count')) + (el.getAttribute('data-suffix') || '');
+          });
           return;
         }
         var io = new IntersectionObserver(function (entries) {
