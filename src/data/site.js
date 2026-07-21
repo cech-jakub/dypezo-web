@@ -46,7 +46,7 @@ export const technologies = [
     size: '3 000 × 12 000 mm',
     owned: true,
     machine: 'CNC pálicí stroj OMNICUT 4000',
-    control: 'pálení kyslík+propan',
+    control: 'CNC pálení kyslík+propan MS 300',
     desc: 'Pálení velkých formátů a silných materiálů. Velkoformátový stůl 3 × 12 m pro rozměrné díly.',
   },
   {
