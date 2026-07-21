@@ -66,9 +66,25 @@ tichem zahodí (pravidlo se vůbec nedostane do CSS). Postihlo `.foot-word`, `.p
 - Scroll-behavior smooth překáží scrollTo — nastavit `documentElement.style.scrollBehavior='auto'` před scrollem.
 - Video/média se v automatizovaném prohlížeči nepřehrávají (normální, u klienta poběží).
 
-## Otevřené otázky / TODO
-- [ ] **Prodej plechu** — v zadání nebyl. Prodávají plech i nadále? Nerez taky? (teď na webu zůstal)
-- [ ] **Doprava** — web tvrdí „vlastní dopravní služby / doprava zdarma". Je doprava jejich, nebo kooperace? (zadání neřešilo)
-- [ ] **Reálné fotky** od klienta — fotosloty u strojů (`strojovy-park`), galerie referencí (placeholdery), hero
-- [ ] Ověřit, že detaily OMNICUT 4000 (MS 300, HPR 260 XD) sedí i podle klienta
-- [ ] **Nasazení** — GitHub + Netlify (zatím neproběhlo). MX záznamy pro Seznam Email Profi zachovat při přesunu domény.
+## Provoz / nasazení — LIVE (od 07/2026)
+- **Živě:** https://dypezosteel.cz (HTTPS Let's Encrypt). Repo **GitHub `cech-jakub/dypezo-web`** → **Netlify**
+  (site `transcendent-stroopwafel-34e948`). Každý `git push` na `main` = **auto-deploy**.
+- **DNS/e-mail:** doména + DNS zóna + e-mail (**Seznam Email Profi**) zůstávají u **Active24**, zrušen jen webhosting.
+  Web míří na Netlify přes **A `@`/`www` → 75.2.60.5** (AAAA smazané). **MX (`mx1/mx2.emailprofi.seznam.cz`) NIKDY
+  neměnit** — jinak spadne pošta.
+- **Formulář:** Netlify Forms (`poptavka`) → po submitu `/dekujeme/`. Vyžaduje zapnutou Form detection + e-mail notifikace v Netlify.
+- Git identita commitů klienta: **BEAST MEAT / info@beastmeat.cz** (globální git). Originály fotek: složka `zasilka-*/` (gitignore), zdroj pro webp v `src/assets`.
+
+## Reálná data (dodáno klientem) — hotovo
+- **Galerie referencí** = 11 reálných fotek výroby (`src/assets/gallery/`), placeholdery pryč; náhled i na homepage.
+  Záměrně **2 dlaždice „Silné plechy"** (klient potvrdil, neopravovat).
+- **Kontakt** = samostatná stránka `/kontakt` (tým z `site.js`, bez účetní).
+- Fotosloty u strojů (`strojovy-park`) pořád placeholdery; hero jsou stock (Pexels) + reálné (mgm/OMNICUT).
+
+## ⚠️ Neuzavřené obsahové otázky (kvůli prověrkám)
+- **Statistiky homepage:** `síla lisu 400 T` = kooperační lis jako vlastní údaj (klient chce nechat).
+  `délka pálicího stolu 18 M` **nesedí** s detailem stroje „stůl 3 × 12 m" — čeká na rozhodnutí (buď opravit `size`/desc
+  autogenu na 18 m, nebo vrátit stat na 12).
+- **Prodej plechu** — prodávají i nadále? Nerez taky? (na webu zůstal)
+- **Doprava** — vlastní, nebo kooperace? (web tvrdí „vlastní dopravní služby / zdarma")
+- Ověřit detaily OMNICUT 4000 (MS 300) podle klienta.
