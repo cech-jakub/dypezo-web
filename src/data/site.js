@@ -110,6 +110,19 @@ export const technologies = [
   },
 ];
 
+// Certifikace — systém managementu kvality (doložitelné, PDF v public/dokumenty)
+export const certification = {
+  standard: 'ISO 9001:2015',
+  standardFull: 'ČSN EN ISO 9001:2015',
+  scope: 'Výroba kovových tvarových výpalků',
+  number: '2607243428',
+  body: 'TAYLLORCOX s.r.o.',
+  bodyUrl: 'https://www.tayllorcox.cz',
+  issued: '24. 7. 2026',
+  validUntil: '23. 7. 2029',
+  pdf: '/dokumenty/certifikat-iso-9001.pdf',
+};
+
 // Jakosti plechů
 export const steelGrades = [
   {

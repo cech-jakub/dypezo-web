@@ -1,5 +1,5 @@
 ---
-import { company, nav } from '../data/site.js';
+import { company, nav, certification } from '../data/site.js';
 const year = 2026;
 ---
 
@@ -48,7 +48,10 @@ const year = 2026;
 
     <div class="foot-bottom">
       <span>© {year} {company.name}. {company.rejstrik}.</span>
-      <span class="muted mono">Rychlý · bezpečný · bez kompromisů</span>
+      <a class="foot-cert mono" href={certification.pdf} target="_blank" rel="noopener">
+        <span class="foot-cert-dot" aria-hidden="true"></span>
+        Certifikováno {certification.standard} · {certification.body}
+      </a>
     </div>
   </div>
 </footer>

@@ -281,6 +281,9 @@ ul.ticks li::before { content: "→"; color: var(--orange-bright); font-family: 
 .foot-links a:hover { color: var(--orange-bright); }
 .foot-word { font-family: var(--font-display); text-transform: uppercase; text-align: center; font-size: clamp(46px, 14vw, 200px); line-height: 1; letter-spacing: 0.01em; color: transparent; -webkit-text-stroke: 1px var(--line); padding: 20px 0 6px; user-select: none; overflow: hidden; }
 .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px 0 34px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-faint); font-family: var(--font-mono); }
+.foot-cert { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-soft); text-decoration: none; transition: color .2s ease; }
+.foot-cert:hover { color: var(--orange-bright); }
+.foot-cert-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px var(--orange-glow); flex: none; }
 @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
 @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
 

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import heroImg from '../assets/hero-cutting.webp';
-import { services, technologies, company } from '../data/site.js';
+import { services, technologies, company, certification } from '../data/site.js';
 
 // Náhled galerie referencí (reálné fotky výroby) — proklik na /reference/
 import gVypalkySerie from '../assets/gallery/gal-vypalky-serie.webp';
@@ -89,7 +89,12 @@ const stats = [
             Vlastní plazmové a autogenní pálení oceli i nerezu, svařování a vrtání. Laser, vodní
             paprsek, ohýbání, obrábění i lakování řešíme v kooperaci. Rychlá výroba a krátké termíny.
           </p>
-          <a href="/o-firme/" class="btn btn--ghost">O firmě <span class="arrow">→</span></a>
+          <div class="intro-cta">
+            <a href={certification.pdf} class="iso-chip mono" target="_blank" rel="noopener" title="Certifikát ke stažení (PDF)">
+              <span class="iso-chip-dot" aria-hidden="true"></span>Certifikováno {certification.standard}
+            </a>
+            <a href="/o-firme/" class="btn btn--ghost">O firmě <span class="arrow">→</span></a>
+          </div>
         </div>
       </div>
     </div>
@@ -267,6 +272,15 @@ const stats = [
   .intro { max-width: 1000px; }
   .intro-statement { font-weight: 800; font-size: clamp(26px, 4vw, 50px); line-height: 1.08; letter-spacing: -0.02em; margin: 8px 0 40px; }
   .intro-foot { display: grid; grid-template-columns: 1.4fr auto; gap: 32px; align-items: end; }
+  .intro-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .iso-chip {
+    display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px;
+    border: 1px solid var(--line-2); border-radius: 100px; background: var(--bg-2);
+    font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); text-decoration: none;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .iso-chip:hover { border-color: var(--orange); color: var(--orange-bright); }
+  .iso-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px var(--orange-glow); flex: none; }
   @media (max-width: 720px) { .intro-foot { grid-template-columns: 1fr; gap: 24px; align-items: start; } }
 
   /* ---------- SLUŽBY ---------- */
