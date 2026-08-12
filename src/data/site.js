@@ -144,7 +144,6 @@ export const sheetDims = [
 // Tým — pořadí = pořadí na stránce Kontakt
 export const team = [
   { name: 'Petr Vavřík', role: 'Jednatel', phone: '+420 720 209 465', tel: '+420720209465', email: 'info@dypezosteel.cz' },
-  { name: 'Ing. Miroslav Rec', role: 'Obchodní ředitel', phone: '+420 774 651 833', tel: '+420774651833', email: 'miroslav.rec@dypezosteel.cz' },
   { name: 'Tomáš Samiec', role: 'Vedoucí výroby', phone: '+420 608 551 995', tel: '+420608551995', email: 'tomas.sam@dypezosteel.cz' },
   { name: 'Tomáš Ruber', role: 'Technolog', phone: '+420 734 494 341', tel: '+420734494341', email: 'vyroba@dypezosteel.cz' },
   { name: 'Martina Vavříková', role: 'Obchodní asistentka', phone: '+420 733 458 776', tel: '+420733458776', email: 'faktury@dypezosteel.cz' },
