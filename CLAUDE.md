@@ -42,12 +42,14 @@ ale **nikdy „náš stroj / vlastníme"** u kooperačních.
 **Vlastní kapacity** (klient potvrdil e-mailem):
 - Autogenní pálení 3 000 × 12 000 mm — CNC pálicí stroj OMNICUT 4000, MS 300
 - Plazmové řezání 2 000 × 6 000 mm — OMNICUT 4000, MS 300 · zdroj HPR 260 XD
+- Laserové řezání 2 000 × 6 000 mm (nově vlastní — klient potvrdil 11/2026, stroj zatím bez modelu)
 - Svařování ocelových konstrukcí a dílů
 - Vrtání
+- Ohýbání na ohraňovacím lisu do 6 m (nově vlastní — klient potvrdil 11/2026)
 
 **V kooperaci** (partneři jen obecně, ne jmenovitě):
-- Laserové řezání 2 000 × 6 000 mm · Vodní paprsek 2 000 × 4 000 mm
-- Ohýbání na ohraňovacím lisu do 6 m · Třískové obrábění · Povrchové úpravy
+- Vodní paprsek 2 000 × 4 000 mm
+- Třískové obrábění · Povrchové úpravy
   (žárové/galvanické zinkování, tryskání, kalení, práškové i klasické lakování)
 
 **Preference klienta k prezentaci:** nechce křiklavé nálepky „VLASTNÍ / V KOOPERACI / ve vlastní

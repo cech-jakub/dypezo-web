@@ -8,14 +8,14 @@ const ownCut = technologies.filter((t) => t.kind === 'Pálení' && t.owned);
 const coopCut = technologies.filter((t) => t.kind === 'Pálení' && !t.owned);
 ---
 
-<Base title="Tvarové výpalky" description="Výroba tvarových výpalků z ocelových a nerezových plechů — plazmové a autogenní pálení ve vlastní režii. Laserové řezání a vodní paprsek v kooperaci.">
+<Base title="Tvarové výpalky" description="Výroba tvarových výpalků z ocelových a nerezových plechů — plazmové a autogenní pálení i laserové řezání ve vlastní režii. Vodní paprsek v kooperaci.">
   <PageHero
     eyebrow="Výroba"
     title="Tvarové výpalky"
     index="01"
     image={heroImg}
     imageAlt="Pálení tvarových dílů z oceli"
-    lede="Specializujeme se na výrobu výpalků z ocelových a nerezových plechů. Plazmové a autogenní pálení zvládneme ve vlastní režii — rychle, flexibilně a v krátkých termínech."
+    lede="Specializujeme se na výrobu výpalků z ocelových a nerezových plechů. Plazmové a autogenní pálení i laserové řezání zvládneme ve vlastní režii — rychle, flexibilně a v krátkých termínech."
   />
 
   <!-- VLASTNÍ PÁLENÍ -->
@@ -23,8 +23,8 @@ const coopCut = technologies.filter((t) => t.kind === 'Pálení' && !t.owned);
     <div class="container container--wide">
       <div class="section-head reveal">
         <p class="eyebrow">Výroba</p>
-        <h2>Plazmové a autogenní pálení</h2>
-        <p>Dvě pálicí technologie přímo u nás — od jemných dílů po masivní velkoformátové výpalky.</p>
+        <h2>Pálení a laserové řezání</h2>
+        <p>Pálicí i řezací technologie přímo u nás — od jemných dílů po masivní velkoformátové výpalky.</p>
       </div>
       <div class="grid grid-2">
         {ownCut.map((c, i) => (
@@ -66,7 +66,7 @@ const coopCut = technologies.filter((t) => t.kind === 'Pálení' && !t.owned);
       <div class="section-head reveal">
         <p class="eyebrow">Další metody</p>
         <h2>Zajistíme i další dělení</h2>
-        <p>Potřebujete jinou technologii? V kooperaci zajistíme i laserové řezání a vodní paprsek — vy řešíte jen jednoho dodavatele.</p>
+        <p>Potřebujete jinou technologii? V kooperaci zajistíme i řezání vodním paprskem — vy řešíte jen jednoho dodavatele.</p>
       </div>
       <div class="grid grid-2">
         {coopCut.map((c) => (

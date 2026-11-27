@@ -26,20 +26,30 @@ const ownServices = [
       { k: 'Návaznost', v: 'na pálení a svařování' },
     ],
   },
+  {
+    id: 'ohybani',
+    eyebrow: 'Ohýbání',
+    title: 'Ohýbání na ohraňovacím lisu',
+    text: 'Ohýbání dílů na ohraňovacím lisu do délky 6 m zvládneme ve vlastní režii — jako navazující operaci na pálení a řezání.',
+    specs: [
+      { k: 'Délka', v: 'do 6 m' },
+      { k: 'Provedení', v: 'dle výkresu' },
+    ],
+  },
 ];
 
 // kooperace (přes prověřené partnery)
 const coopServices = technologies.filter((t) => !t.owned && t.kind !== 'Pálení');
 ---
 
-<Base title="Služby" description="Vlastní svařování ocelových konstrukcí a dílů a vrtání. Ohýbání, třískové obrábění a lakování zajišťujeme v kooperaci s prověřenými partnery.">
+<Base title="Služby" description="Vlastní svařování ocelových konstrukcí a dílů, vrtání a ohýbání na ohraňovacím lisu. Třískové obrábění a povrchové úpravy zajišťujeme v kooperaci s prověřenými partnery.">
   <PageHero
     eyebrow="Co nabízíme"
     title="Navazující zpracování"
     index="03"
     image={heroImg}
     imageAlt="Svařování ocelových dílů"
-    lede="Po pálení díl dotáhneme dál. Svařování a vrtání zvládneme ve vlastní režii, ostatní operace zajistíme přes prověřené partnery — vy máte jednoho dodavatele pro celou zakázku."
+    lede="Po pálení díl dotáhneme dál. Svařování, vrtání i ohýbání zvládneme ve vlastní režii, ostatní operace zajistíme přes prověřené partnery — vy máte jednoho dodavatele pro celou zakázku."
   />
 
   <!-- VLASTNÍ -->

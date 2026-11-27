@@ -34,7 +34,7 @@ export const services = [
   { title: 'Svařování', href: '/sluzby/#svarovani', desc: 'Svařování ocelových konstrukcí a dílů dle požadavků zákazníka.', owned: true },
   { title: 'Vrtání', href: '/sluzby/#vrtani', desc: 'Vrtání jako navazující operace přímo ve vlastní režii.', owned: true },
   { title: 'Prodej plechu', href: '/prodej-plechu/', desc: 'Plechy z tuzemských i evropských hutí — ocel i nerez.', owned: true },
-  { title: 'Navazující operace v kooperaci', href: '/sluzby/#kooperace', desc: 'Laser, vodní paprsek, ohýbání, obrábění i lakování přes prověřené partnery.', owned: false },
+  { title: 'Navazující operace v kooperaci', href: '/sluzby/#kooperace', desc: 'Vodní paprsek, třískové obrábění i povrchové úpravy přes prověřené partnery.', owned: false },
 ];
 
 // Výrobní technologie — jasně rozlišené vlastní vs. kooperace (kvůli přesnosti a prověrkám)
@@ -59,6 +59,13 @@ export const technologies = [
     desc: 'Rychlé a přesné tvarové výpalky z oceli i nerezu, bez ohledu na tvar a rozměr.',
   },
   {
+    name: 'Laserové řezání',
+    kind: 'Pálení',
+    size: '2 000 × 6 000 mm',
+    owned: true,
+    desc: 'Čisté a přesné řezy tenčích plechů — jemné kontury a ostré hrany ve vlastní režii.',
+  },
+  {
     name: 'Svařování',
     kind: 'Zpracování',
     size: 'ocelové konstrukce a díly',
@@ -72,27 +79,20 @@ export const technologies = [
     owned: true,
     desc: 'Vrtání jako navazující operace přímo u nás — bez závislosti na externím dodavateli.',
   },
-  // ── ZAJIŠŤUJEME V KOOPERACI (prověření partneři) ──
   {
-    name: 'Laserové řezání',
-    kind: 'Pálení',
-    size: '2 000 × 6 000 mm',
-    owned: false,
-    desc: 'Čisté a přesné řezy tenčích plechů.',
+    name: 'Ohýbání na ohraňovacím lisu',
+    kind: 'Zpracování',
+    size: 'do délky 6 m',
+    owned: true,
+    desc: 'Ohýbání dílů na ohraňovacím lisu do délky 6 m — přímo u nás, jako navazující operace.',
   },
+  // ── ZAJIŠŤUJEME V KOOPERACI (prověření partneři) ──
   {
     name: 'Vodní paprsek',
     kind: 'Pálení',
     size: '2 000 × 4 000 mm',
     owned: false,
     desc: 'Řezání bez tepelného ovlivnění materiálu, i pod úhlem a ve 3D.',
-  },
-  {
-    name: 'Ohýbání na ohraňovacím lisu',
-    kind: 'Zpracování',
-    size: 'do délky 6 m',
-    owned: false,
-    desc: 'Ohýbání dílů na ohraňovacím lisu do délky 6 m.',
   },
   {
     name: 'Třískové obrábění',
