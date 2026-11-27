@@ -82,18 +82,22 @@ const values = [
     </div>
   </section>
 
-  <section class="section--tight">
+  <section class="section--tight bp">
     <div class="container container--wide">
       <div class="section-head reveal">
         <p class="eyebrow">Na čem nám záleží</p>
         <h2>Naše hodnoty</h2>
       </div>
-      <div class="grid grid-4">
+      <div class="schedule values-sch reveal">
+        <div class="sch-head">
+          <span>Pol.</span><span>Hodnota</span><span>Co to znamená</span><span></span>
+        </div>
         {values.map((v, i) => (
-          <div class="card reveal" data-delay={String(i % 4)}>
-            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{v.title}</h3>
-            <p>{v.desc}</p>
+          <div class="sch-row">
+            <span class="sch-no">{String(i + 1).padStart(2, '0')}</span>
+            <span class="sch-title">{v.title}</span>
+            <span class="sch-desc">{v.desc}</span>
+            <span class="sch-go"></span>
           </div>
         ))}
       </div>
@@ -103,6 +107,11 @@ const values = [
 </Base>
 
 <style>
+  /* „hodnoty" — statická výkresová rozpiska (není klikací) */
+  .values-sch .sch-row { cursor: default; }
+  .values-sch .sch-row:hover { background: transparent; }
+  .values-sch .sch-row:hover::before { transform: scaleY(0); }
+
   .about-grid { display: grid; grid-template-columns: 1.5fr 0.9fr; gap: 48px; align-items: start; }
   .about-text { max-width: 62ch; }
   .about-facts { background: var(--bg-2); }

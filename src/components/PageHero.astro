@@ -14,57 +14,63 @@ if (image?.fsPath) {
 }
 ---
 
-<section class:list={["page-hero grain", image && "page-hero--photo"]}>
+<section class:list={["page-hero", image && "page-hero--photo"]}>
   {image && (
     <div class="ph-bg" style={lqip ? `background-image:url(${lqip})` : undefined}>
       <Image src={image} alt={imageAlt ?? ""} widths={[640, 1024, 1440]} sizes="100vw" quality={52} loading="eager" fetchpriority="high" />
       <div class="ph-scrim"></div>
     </div>
   )}
+  {image && (
+    <div class="ph-frame" aria-hidden="true">
+      <span class="xh tl"></span><span class="xh tr"></span><span class="xh bl"></span><span class="xh br"></span>
+    </div>
+  )}
   <div class="container container--wide ph-inner">
-    <p class="eyebrow reveal">
-      {index && <span class="ph-num">{index}</span>}
-      {eyebrow}
+    <p class="fig reveal">
+      {index && <span class="fig-no">FIG.{index}</span>}
+      <span class="fig-tx">{eyebrow}</span>
       {tag && <span class="tag tag--new">{tag}</span>}
     </p>
     <h1 class="display ph-title reveal" data-delay="1">{title}</h1>
     {lede && <p class="lede reveal" data-delay="2">{lede}</p>}
   </div>
+  <div class="ph-ruler ruler" aria-hidden="true"></div>
 </section>
 
 <style>
   .page-hero {
     position: relative;
-    padding: clamp(82px, 10vh, 114px) 0 clamp(32px, 4.5vw, 52px);
+    padding: clamp(82px, 10vh, 114px) 0 clamp(40px, 5vw, 60px);
     border-bottom: 1px solid var(--line);
     background:
       radial-gradient(120% 130% at 100% 0%, rgba(244,169,28,0.10) 0%, transparent 45%),
       var(--bg);
     overflow: hidden;
   }
+  /* blueprintová mřížka (jen na variantě bez fotky) */
   .page-hero::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background-image:
       linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 52px 52px;
-    opacity: 0.5;
-    mask-image: linear-gradient(120deg, rgba(0,0,0,0.8), transparent 50%);
-    -webkit-mask-image: linear-gradient(120deg, rgba(0,0,0,0.8), transparent 50%);
+      linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      linear-gradient(var(--line-2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+    background-size: 34px 34px, 34px 34px, 170px 170px, 170px 170px;
+    opacity: 0.6;
+    mask-image: linear-gradient(120deg, rgba(0,0,0,0.85), transparent 55%);
+    -webkit-mask-image: linear-gradient(120deg, rgba(0,0,0,0.85), transparent 55%);
   }
-  .ph-inner { position: relative; z-index: 1; }
-  .ph-num {
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-faint);
-    margin-right: 2px;
-  }
-  .ph-num::after { content: "·"; margin-left: 10px; color: var(--line-2); }
+  .ph-inner { position: relative; z-index: 2; }
   .ph-title { font-size: clamp(40px, 7.5vw, 98px); margin: 6px 0 20px; max-width: 18ch; }
-  .page-hero .eyebrow .tag { margin-left: 6px; }
+  .page-hero .fig .tag { margin-left: 4px; }
   .page-hero .lede { max-width: 62ch; }
 
+  /* výkresové pravítko podél spodní hrany hera */
+  .ph-ruler { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; border-bottom: none; }
+
   /* ---- varianta s fotkou na pozadí (jako hero na homepage) ---- */
-  .page-hero--photo { padding-top: clamp(52px, 7vh, 96px); padding-bottom: clamp(40px, 5vw, 64px); }
+  .page-hero--photo { padding-top: clamp(52px, 7vh, 96px); padding-bottom: clamp(48px, 5.5vw, 72px); }
   .page-hero--photo::before { display: none; }           /* mřížku přes foto neukazovat */
   .ph-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; }
   .ph-bg :global(img) {
@@ -76,4 +82,7 @@ if (image?.fsPath) {
       linear-gradient(90deg, rgba(10,10,11,0.9) 0%, rgba(10,10,11,0.55) 40%, rgba(10,10,11,0.18) 100%),
       linear-gradient(180deg, rgba(10,10,11,0.3) 0%, rgba(10,10,11,0.12) 42%, rgba(10,10,11,0.72) 100%);
   }
+  /* výkresový rámeček + rohové kříže přes foto */
+  .ph-frame { position: absolute; inset: 14px; z-index: 1; pointer-events: none; border: 1px solid var(--line); }
+  @media (max-width: 767px) { .ph-frame { inset: 9px; } }
 </style>
